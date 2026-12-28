@@ -42,7 +42,7 @@ window.PORTFOLIO_OVERRIDES = {
   "CP3": {
     "description": "自带线充电宝",
     "caption": "CP3 自带线充电宝",
-    "year": "",
+    "year": "2026",
     "cover": "assets/uploads/cp3/4f0ea50a-977a-441c-af1b-7aef84737ed5.jpg",
     "gallery": [
       "assets/uploads/cp3/33d4097d-bad7-4466-b7c7-3a58f3bcf69d.jpg",
@@ -90,7 +90,7 @@ window.PORTFOLIO_OVERRIDES = {
   "N10": {
     "description": "40000mAh大容量充电宝",
     "caption": "N10 40000mAh大容量充电宝",
-    "year": "",
+    "year": "2026",
     "cover": "assets/uploads/n10/c9636872-9406-4e99-a90c-733eb82cf3ab.jpg",
     "gallery": [
       "assets/uploads/n10/c9636872-9406-4e99-a90c-733eb82cf3ab.jpg",
@@ -140,7 +140,7 @@ window.PORTFOLIO_OVERRIDES = {
   "N2": {
     "description": "45W Mini充电宝",
     "caption": "N2 45W Mini充电宝",
-    "year": "",
+    "year": "2026",
     "cover": "assets/uploads/n2/288863fa-a58b-4f19-8886-f28019c21dfa.jpg",
     "gallery": [
       "assets/uploads/n2/288863fa-a58b-4f19-8886-f28019c21dfa.jpg",
@@ -181,7 +181,7 @@ window.PORTFOLIO_OVERRIDES = {
   "G7": {
     "description": "挂耳式蓝牙耳机",
     "caption": "G7 挂耳式蓝牙耳机",
-    "year": "",
+    "year": "2026",
     "cover": "assets/uploads/g7/f7738b8c-85c6-4711-9e2b-7b910086abd3.jpg",
     "gallery": [
       "assets/uploads/g7/f7738b8c-85c6-4711-9e2b-7b910086abd3.jpg",
@@ -225,7 +225,7 @@ window.PORTFOLIO_OVERRIDES = {
   "PB05": {
     "description": "Mini 充电宝",
     "caption": "PB05 Mini 充电宝",
-    "year": "",
+    "year": "2026",
     "cover": "assets/uploads/pb05/ff8a7b11-6028-45b7-a56d-151bc47131f7.jpg",
     "gallery": [
       "assets/uploads/pb05/ff8a7b11-6028-45b7-a56d-151bc47131f7.jpg",
@@ -275,12 +275,12 @@ window.PORTFOLIO_OVERRIDES = {
     "M100",
     "N2",
     "T07",
+    "PB05",
     "W16",
     "A1",
     "K11",
     "G8",
     "P8",
-    "PB05",
     "W7"
   ]
 };
