@@ -55,7 +55,7 @@ function fitTitle() {
   const max = mobile ? innerWidth * .39 : innerWidth * .955 - x;
   const measured = document.createElement("canvas").getContext("2d");
   measured.font = "bold 100px Arial";
-  const letters = measured.measureText(label.textContent).width - 5 * label.textContent.length;
+  const letters = measured.measureText(label.textContent).width - 2 * label.textContent.length;
   const size = Math.min(max * 100 / letters, innerWidth * .155, innerHeight * .235);
   title.style.setProperty("--type", size + "px");
 }

@@ -48,9 +48,9 @@ nav a, .tabs button { position: relative; white-space: nowrap }
 #cover { cursor: zoom-in; touch-action: none }
 #headline { position: absolute; top: 51%; left: var(--title-x,65%); transform: translateY(-45%); z-index: 2; color: var(--ink) }
 .orbit-label { position: fixed; z-index: 7; pointer-events: none; transform-origin: 0 0 }
-.mask h1 { letter-spacing: -.055em }
-.mask { overflow: hidden; padding: .02em .08em .04em 0; font-size: var(--type,13vw) }
+.mask { clip-path: inset(0 -.1em); padding: .02em .08em .04em 0; font-size: var(--type,13vw) }
 .mask h1, .caption h1, #following strong { font: 700 1em/.86 Arial,sans-serif; letter-spacing: -.066em; margin-left: -.045em }
+.mask h1 { letter-spacing: -.02em; white-space: nowrap }
 .subtitle { margin: clamp(20px,2.7dvh,40px) 0 0 clamp(48px,4.9vw,92px); display: grid; justify-items: start; gap: 6px }
 .description { font-size: clamp(15px,1.37vw,26px); font-weight: 500; letter-spacing: -.035em }
 .year, .caption small { color: var(--soft) }
