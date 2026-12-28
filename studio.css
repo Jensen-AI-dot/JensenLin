@@ -93,9 +93,21 @@ sup { font: 16px/1 Consolas,monospace; color: var(--acid); margin-left: .8em; ve
 .case .mast { display: none }
 .project-bar { top: 0; align-items: center; height: 76px; background: var(--base); border-bottom: 1px solid #ffffff1e }
 #project-id { position: absolute; left: 50%; transform: translateX(-50%) }
-#gallery { position: relative; height: 100dvh; min-height: 490px }
+#gallery { position: relative; height: 100dvh; min-height: 490px; --step-edge: max(23vw, 50% - 36.5dvh - 3.5vw) }
+.gallery-step {
+  position: absolute; top: 50.5%; translate: 0 -50%; z-index: 1;
+  display: grid; place-items: center; width: clamp(44px,3vw,60px); aspect-ratio: 1;
+  border-radius: 50%; border: 1px solid #ffffff45; background: #10101199;
+  transition: color .2s, border-color .2s, background .2s;
+}
+#before { left: var(--step-edge) }
+#after { right: var(--step-edge) }
+.gallery-step::before { content: ""; width: 22%; aspect-ratio: 1; border: solid currentColor; border-width: 1.6px 1.6px 0 0; rotate: 45deg; margin-right: 9% }
+#before::before { rotate: -135deg; margin: 0 0 0 9% }
+.gallery-step:is(:hover,:focus-visible) { color: var(--acid); border-color: var(--acid); background: #1f2919 }
+.gallery-step:active { scale: .94 }
 #photo { top: 50.5%; left: 50%; cursor: zoom-in; touch-action: pan-y }
-#photo img { height: min(73dvh,53vw); max-width: 49vw }
+#photo img { height: min(73dvh,53vw); max-width: min(49vw,54vw - 108px) }
 .caption { overflow-wrap: anywhere; position: absolute; top: 50%; left: var(--edge); width: 20%; transform: translateY(-50%) }
 .caption h1 { font-size: var(--case-size,7vw); overflow-wrap: anywhere }
 .caption p { font-size: clamp(17px,1.6vw,32px); margin: 24px 0 8px }
@@ -158,12 +170,13 @@ sup { font: 16px/1 Consolas,monospace; color: var(--acid); margin-left: .8em; ve
   .row b { font-size: 6vw }
   .row span { font-size: 13px }
   .project-bar { height: 60px }
-  #gallery { min-height: 510px }
+  #gallery { min-height: 510px; --step-edge: max(5px, 50% - 26dvh - 68px) }
+  .gallery-step { top: 47% }
   .caption { width: 90%; top: 12%; transform: none; display: flex; gap: 15px; align-items: center }
   .caption h1 { font-size: min(var(--case-size),9vw) }
   .caption p { font-size: 15px; margin: 0; max-height: 8dvh; overflow: auto }
   #photo { top: 47% }
-  #photo img { height: min(52dvh,93vw); max-width: 88vw }
+  #photo img { height: min(52dvh,93vw); max-width: min(88vw,100vw - 110px) }
   #thumbs { top: 78%; left: var(--edge); flex-direction: row; gap: 5px; padding: 3px 0 }
   #thumbs img { height: 5.5dvh; width: 4.2dvh }
   .gallery-foot { bottom: 4% }
@@ -185,8 +198,9 @@ sup { font: 16px/1 Consolas,monospace; color: var(--acid); margin-left: .8em; ve
   .subtitle { margin-left: 0 }
   .action { margin-top: 5px }
   .project-bar { height: 52px }
-  #gallery { min-height: 100dvh }
-  #photo img { height: 60dvh; max-width: 42vw }
+  #gallery { min-height: 100dvh; --step-edge: 25vw }
+  #photo, .gallery-step { top: 50.5% }
+  #photo img { height: 60dvh; max-width: min(42vw,50vw - 96px) }
   .caption { display: block; top: 52%; width: 22% }
   .caption h1 { font-size: 6vw }
   #thumbs { top: 50%; left: auto; flex-direction: column; gap: 3px }

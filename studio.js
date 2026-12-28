@@ -372,11 +372,12 @@ enableSwipe($("#work"), move, true);
 enableSwipe($("#photo"), d => showFrame(frame+d));
 
 function zoom(img) {
+  dialog.classList.toggle("main-photo", img === photo);
   const full = $("#zoom img");
   full.src = img.src;
   full.alt = img.alt;
   full.classList.toggle("wide", img.naturalWidth > img.naturalHeight);
-  dialog.showModal();
+  if (!dialog.open) dialog.showModal();
   dialog.scrollLeft = 0;
 }
 dialog.onclick = () => dialog.close();
@@ -407,6 +408,7 @@ function renderProject(i) {
   $(".caption").style.setProperty("--case-size", (Math.min(8,26/p.model.length)) + "vw");
   $(".caption p").textContent = p.caption || p.description;
   $(".caption small").textContent = p.year + "　/　Amazon Listing";
+  $("#before").hidden = $("#after").hidden = p.gallery.length < 2;
   $("#thumbs").replaceChildren();
   p.gallery.forEach((src, k) => {
     const thumb = choice($("#thumbs"), "主图 " + (k+1), () => showFrame(k));
@@ -621,7 +623,17 @@ document.addEventListener("click", e => {
 });
 window.addEventListener("popstate", () => route());
 document.addEventListener("keydown", e => {
-  if (dialog.open || e.altKey || e.ctrlKey || e.metaKey) return;
+  if (e.altKey || e.ctrlKey || e.metaKey) return;
+  if (page === "project" && (e.key === "ArrowLeft" || e.key === "ArrowRight")) {
+    if (dialog.open ? !dialog.classList.contains("main-photo") : scrollY >= innerHeight / 2) return;
+    e.preventDefault();
+    if (projects[current].gallery.length > 1) {
+      showFrame(frame + (e.key === "ArrowLeft" ? -1 : 1));
+      if (dialog.open) zoom(photo);
+    }
+    return;
+  }
+  if (dialog.open) return;
   if (e.key==="Escape") {
     if (page==="project") $("#return").click();
     else if (page!=="work") location.hash="work";
@@ -630,7 +642,6 @@ document.addEventListener("keydown", e => {
   const d = {ArrowRight:1,ArrowLeft:-1,ArrowUp:-1,ArrowDown:1}[e.key];
   if (!d) return;
   if (page==="work") move(d);
-  else if (page==="project" && scrollY<innerHeight/2 && ["ArrowLeft","ArrowRight"].includes(e.key)) showFrame(frame+d);
 });
 
 function nextAtEnd() {

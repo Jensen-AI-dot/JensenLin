@@ -6,11 +6,11 @@
   <meta name="description" content="Jensen 消费电子产品视觉作品集。亚马逊主图、A+ 详情与 3D 渲染。">
   <title>Jensen — Product Visual Design</title>
   <link rel="icon" href="assets/mascot-green.png">
-  <link rel="stylesheet" href="studio.css">
+  <link rel="stylesheet" href="studio.css?v=4">
   <script defer src="assets/gsap.min.js"></script>
   <script defer src="content-catalog.js"></script>
   <script defer src="curl.js"></script>
-  <link rel="preload" as="script" href="studio.js?v=3">
+  <link rel="preload" as="script" href="studio.js?v=4">
   <script>
     // Pages caches static files. Request the latest published edits on each visit.
     const edits = document.createElement("script");
@@ -23,7 +23,7 @@
       await loaded;
       window.PORTFOLIO_OVERRIDES ??= {};
       const studio = document.createElement("script");
-      studio.src = "studio.js?v=3";
+      studio.src = "studio.js?v=4";
       document.head.append(studio);
     });
   </script>
@@ -90,14 +90,12 @@
       </div>
       <section id="gallery">
         <div class="caption"><h1></h1><p></p><small class="mono"></small></div>
+        <button class="gallery-step" id="before" aria-label="上一张主图" aria-keyshortcuts="ArrowLeft"></button>
         <button class="poster" id="photo" aria-label="放大主图"><img alt="" draggable="false"></button>
+        <button class="gallery-step" id="after" aria-label="下一张主图" aria-keyshortcuts="ArrowRight"></button>
         <div id="thumbs" aria-label="选择主图"></div>
         <div class="gallery-foot">
-          <div class="arrows">
-            <button id="before" aria-label="上一张主图">←</button>
-            <span id="count" class="mono" aria-live="polite"></span>
-            <button id="after" aria-label="下一张主图">→</button>
-          </div>
+          <span id="count" class="mono" aria-live="polite"></span>
           <button id="explore">浏览 A+ 详情　↓</button>
         </div>
       </section>
