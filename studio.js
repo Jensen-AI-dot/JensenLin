@@ -1,10 +1,14 @@
 const $ = selector => document.querySelector(selector);
 const projects = window.PORTFOLIO_ADMIN_CATALOG;
 for (const [model, data] of Object.entries(window.PORTFOLIO_OVERRIDES)) {
+  if (model === "_order") continue;
   const existing = projects.find(p => p.model === model);
   if (existing) Object.assign(existing, data);
   else projects.push({ model, ...data });
 }
+
+const rank = new Map((window.PORTFOLIO_OVERRIDES._order || []).map((id, i) => [id, i]));
+projects.sort((a, b) => (rank.get(a.model) ?? Infinity) - (rank.get(b.model) ?? Infinity));
 
 const wrap = (n, length = projects.length) => ((n % length) + length) % length;
 const number = n => String(n).padStart(2, "0");
