@@ -410,7 +410,7 @@ function renderProject(i) {
     img.alt = "";
     img.src = src;
   });
-  showFrame(0,false);
+  showFrame(Math.max(0, p.gallery.indexOf(p.cover)), false);
 
   $("#aplus sup").textContent = number(p.aplus.length);
   $("#modules").replaceChildren();

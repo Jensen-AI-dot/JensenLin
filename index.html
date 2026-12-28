@@ -9,9 +9,24 @@
   <link rel="stylesheet" href="studio.css">
   <script defer src="assets/gsap.min.js"></script>
   <script defer src="content-catalog.js"></script>
-  <script defer src="content-overrides.js"></script>
   <script defer src="curl.js"></script>
-  <script defer src="studio.js"></script>
+  <link rel="preload" as="script" href="studio.js?v=2">
+  <script>
+    // Pages caches static files. Request the latest published edits on each visit.
+    const edits = document.createElement("script");
+    edits.src = "content-overrides.js" + (location.protocol === "file:" ? "" : "?v=" + Date.now());
+    const loaded = new Promise(resolve => {
+      edits.onload = edits.onerror = resolve;
+      document.head.append(edits);
+    });
+    document.addEventListener("DOMContentLoaded", async () => {
+      await loaded;
+      window.PORTFOLIO_OVERRIDES ??= {};
+      const studio = document.createElement("script");
+      studio.src = "studio.js?v=2";
+      document.head.append(studio);
+    });
+  </script>
 </head>
 <body>
   <header class="mast">
