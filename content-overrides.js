@@ -3,7 +3,7 @@ window.PORTFOLIO_OVERRIDES = {
     "description": "运动蓝牙耳机",
     "caption": "T07 运动蓝牙耳机",
     "year": "2025",
-    "cover": "assets/t07/t07-06.jpg",
+    "cover": "assets/covers/t07-fracture.webp",
     "gallery": [
       "assets/t07/t07-01.jpg",
       "assets/t07/t07-02.jpg",
@@ -43,7 +43,7 @@ window.PORTFOLIO_OVERRIDES = {
     "description": "自带线充电宝",
     "caption": "CP3 自带线充电宝",
     "year": "2026",
-    "cover": "assets/uploads/cp3/4f0ea50a-977a-441c-af1b-7aef84737ed5.jpg",
+    "cover": "assets/covers/cp3-fracture.webp",
     "gallery": [
       "assets/uploads/cp3/33d4097d-bad7-4466-b7c7-3a58f3bcf69d.jpg",
       "assets/uploads/cp3/4f0ea50a-977a-441c-af1b-7aef84737ed5.jpg",
@@ -91,7 +91,7 @@ window.PORTFOLIO_OVERRIDES = {
     "description": "40000mAh大容量充电宝",
     "caption": "N10 40000mAh大容量充电宝",
     "year": "2026",
-    "cover": "assets/uploads/n10/c9636872-9406-4e99-a90c-733eb82cf3ab.jpg",
+    "cover": "assets/covers/n10-fracture.webp",
     "gallery": [
       "assets/uploads/n10/c9636872-9406-4e99-a90c-733eb82cf3ab.jpg",
       "assets/uploads/n10/b455f4b7-466b-4d96-a104-9bd4da247e23.jpg",
@@ -141,7 +141,7 @@ window.PORTFOLIO_OVERRIDES = {
     "description": "45W Mini充电宝",
     "caption": "N2 45W Mini充电宝",
     "year": "2026",
-    "cover": "assets/uploads/n2/288863fa-a58b-4f19-8886-f28019c21dfa.jpg",
+    "cover": "assets/covers/n2-fracture.webp",
     "gallery": [
       "assets/uploads/n2/288863fa-a58b-4f19-8886-f28019c21dfa.jpg",
       "assets/uploads/n2/37111b17-48a8-47d8-b699-05a3a6c26cc6.jpg",
@@ -182,7 +182,7 @@ window.PORTFOLIO_OVERRIDES = {
     "description": "挂耳式蓝牙耳机",
     "caption": "G7 挂耳式蓝牙耳机",
     "year": "2026",
-    "cover": "assets/uploads/g7/f7738b8c-85c6-4711-9e2b-7b910086abd3.jpg",
+    "cover": "assets/covers/g7-fracture.webp",
     "gallery": [
       "assets/uploads/g7/f7738b8c-85c6-4711-9e2b-7b910086abd3.jpg",
       "assets/uploads/g7/765abb63-6fdf-49fe-913c-b663d2e3cde9.jpg",
@@ -226,7 +226,7 @@ window.PORTFOLIO_OVERRIDES = {
     "description": "Mini 充电宝",
     "caption": "PB05 Mini 充电宝",
     "year": "2026",
-    "cover": "assets/uploads/pb05/ff8a7b11-6028-45b7-a56d-151bc47131f7.jpg",
+    "cover": "assets/covers/pb05-fracture.webp",
     "gallery": [
       "assets/uploads/pb05/ff8a7b11-6028-45b7-a56d-151bc47131f7.jpg",
       "assets/uploads/pb05/2abedbf2-00d2-46f8-afdc-f7566e2d24f9.jpg",
