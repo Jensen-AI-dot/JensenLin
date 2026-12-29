@@ -6,11 +6,11 @@
   <meta name="description" content="Jensen 消费电子产品视觉作品集。亚马逊主图、A+ 详情与 3D 渲染。">
   <title>Jensen — Product Visual Design</title>
   <link rel="icon" href="assets/mascot-green.png">
-  <link rel="stylesheet" href="studio.css?v=4">
+  <link rel="stylesheet" href="studio.css?v=7">
   <script defer src="assets/gsap.min.js"></script>
   <script defer src="content-catalog.js"></script>
   <script defer src="curl.js"></script>
-  <link rel="preload" as="script" href="studio.js?v=4">
+  <link rel="preload" as="script" href="studio.js?v=7">
   <script>
     // Pages caches static files. Request the latest published edits on each visit.
     const edits = document.createElement("script");
@@ -23,15 +23,15 @@
       await loaded;
       window.PORTFOLIO_OVERRIDES ??= {};
       const studio = document.createElement("script");
-      studio.src = "studio.js?v=4";
+      studio.src = "studio.js?v=7";
       document.head.append(studio);
     });
   </script>
 </head>
 <body>
   <header class="mast">
-    <a class="brand" href="#work" aria-label="Jensen 首页"><img src="assets/mascot-green.png" alt="">Jensen</a>
-    <div class="contact mono"><span>Contact ↗</span><a href="mailto:390760420@qq.com">390760420@qq.com</a></div>
+    <a class="brand" href="#work" aria-label="Jensen 首页，重播开场动画"><img src="assets/mascot-green.png" alt="">Jensen</a>
+    <div class="contact mono"><span>Contact ↗</span><a href="mailto:linlinjr@outlook.com">linlinjr@outlook.com</a></div>
     <div class="services mono">Product Visual Design<br>Amazon Listing &amp; A+<br>3D Rendering</div>
     <nav aria-label="网站导航">
       <a href="#work">作品</a><a href="#index">索引</a><a href="#about">关于</a>
@@ -41,6 +41,10 @@
   <main>
     <section id="work" aria-label="精选项目">
       <div class="position">
+        <div class="collection">
+          <button id="group-button" aria-expanded="false" aria-controls="group-menu">全部作品</button>
+          <div id="group-menu" role="group" aria-label="作品分类" hidden></div>
+        </div>
         <div class="counter mono">PR.<span id="seq"></span><span id="total"></span></div>
         <div id="marks" aria-label="快速选择项目"></div>
       </div>
@@ -63,21 +67,40 @@
     </section>
 
     <section id="index" class="page" hidden>
-      <h1>Index<sup></sup></h1>
+      <div class="index-top">
+        <h1>Index<sup aria-live="polite"></sup></h1>
+        <div id="filters" role="group" aria-label="作品分类"></div>
+      </div>
       <div id="rows"></div>
       <img id="preview" alt="" hidden>
     </section>
 
-    <section id="about" class="page" hidden>
+    <section id="about" class="page" aria-labelledby="about-title" hidden>
       <div class="bio">
-        <img src="assets/mascot-green.png" alt="">
-        <h1>Hi, I’m Jensen.</h1>
-        <p>我专注于消费电子产品的视觉设计，结合 3D 渲染与 AI 工作流，制作亚马逊主图、A+ 详情和产品包装。</p>
-        <a href="mailto:390760420@qq.com">390760420@qq.com ↗</a>
-        <div class="social">
-          <a href="https://www.xiaohongshu.com/user/profile/5dfeeeba00000000010010cd" target="_blank" rel="noreferrer">小红书 ↗</a>
-          <a href="https://www.zcool.com.cn/u/16536380" target="_blank" rel="noreferrer">站酷 ↗</a>
-          <a href="https://space.bilibili.com/388233547" target="_blank" rel="noreferrer">哔哩哔哩 ↗</a>
+        <h1 id="about-title" lang="en" aria-label="Hi, I’m Jensen.">
+          <span>Hi,</span>
+          <img class="about-mascot" src="assets/mascot-green.png" width="512" height="512" alt="">
+          <span>I’m</span>
+          <span>Jensen<span class="about-stop">.</span></span>
+        </h1>
+        <div class="about-info">
+          <div>
+            <h2 class="mono" lang="en">Product Visual Designer</h2>
+            <p>一副耳机怎么戴，一块充电宝有多薄，都是我想用画面回答的问题。我用 3D 渲染和 AI 辅助创作，为消费电子产品设计亚马逊主图、A+ 详情页和包装。</p>
+            <a class="about-work" href="#index">浏览作品<span aria-hidden="true">↗</span></a>
+          </div>
+          <div>
+            <h2 class="mono" lang="en">Get in touch</h2>
+            <div class="about-mail">
+              <a href="mailto:linlinjr@outlook.com">linlinjr@outlook.com</a>
+              <button type="button" id="copy-email" aria-live="polite">复制邮箱</button>
+            </div>
+            <div class="social">
+              <a href="https://www.xiaohongshu.com/user/profile/5dfeeeba00000000010010cd" target="_blank" rel="noreferrer">小红书 ↗</a>
+              <a href="https://www.zcool.com.cn/u/16536380" target="_blank" rel="noreferrer">站酷 ↗</a>
+              <a href="https://space.bilibili.com/388233547" target="_blank" rel="noreferrer">哔哩哔哩 ↗</a>
+            </div>
+          </div>
         </div>
       </div>
     </section>
@@ -110,6 +133,7 @@
       </a>
     </article>
   </main>
+  <div id="pointer" aria-hidden="true" hidden></div>
   <canvas id="motion" hidden aria-hidden="true"></canvas>
   <dialog id="zoom" aria-label="图片大图"><img alt=""><button aria-label="关闭大图">×</button></dialog>
 </body>
